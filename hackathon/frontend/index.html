@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FakeApp Detector — Advanced UI</title>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Lottie -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.10.1/lottie.min.js"></script>
+
+  <!-- Animation frameworks -->
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles-engine@3/tsparticles.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Background -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Header -->
+  <header class="header glass">
+    <div class="logo">FakeApp<span class="accent">Detector</span></div>
+
+    <nav>
+      <a href="#scan">Scan</a>
+      <a href="#upload">Upload APK</a>
+      <a href="#dashboard">Dashboard</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-left">
+      <h1>Detect Fake Apps Instantly</h1>
+      <p>Analyze Play Store URLs or APKs with AI-driven similarity detection.</p>
+
+      <div class="hero-buttons">
+        <!-- changed to button to call startURLScan() directly -->
+        <button type="button" class="btn" onclick="startURLScan()">Start Scan</button>
+        <a href="#dashboard" class="btn ghost">Dashboard</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div id="lottie-hero" class="lottie" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- Main -->
+  <main class="container">
+
+    <!-- URL Scan -->
+    <section id="scan" class="card glass">
+      <h2>Scan The URL</h2>
+
+      <!-- single input used for both scan and dashboard comparison -->
+      <input id="urlInput" class="input" placeholder="Paste URL or package id (e.g. com.whatsapp)" />
+      <button type="button" onclick="startURLScan()" class="btn">Scan URL</button>
+
+      <div id="urlResult" class="result hide" aria-live="polite"></div>
+    </section>
+
+    <!-- APK Upload -->
+    <section id="upload" class="card glass">
+      <h2>Upload APK File</h2>
+
+      <div id="dropZone" class="drop-zone" role="button" tabindex="0">
+        <div id="lottie-upload" class="lottie-small" aria-hidden="true"></div>
+        <p>Drag & drop APK<br>or click to browse</p>
+        <input type="file" id="apkInput" accept=".apk" style="display:none"/>
+      </div>
+
+      <button type="button" onclick="triggerUpload()" class="btn">Upload & Scan</button>
+
+      <div id="apkResult" class="result hide"></div>
+      
+    </section>
+
+    
+    <!-- Dashboard (uses same input) -->
+    <section id="dashboard" class="card glass" style="grid-column:1/-1">
+      <h2>Comparison & Trust Dashboard</h2>
+      <p class="tiny">Results for the last scanned URL/package will appear here (signals, trust score, and chart).</p>
+
+      <div style="display:grid;grid-template-columns:1fr 380px;gap:1rem;margin-top:1rem">
+        <div class="panel big glass" style="padding:1rem">
+          <div class="trust-display" style="align-items:center">
+            <div>
+              <div class="tiny">Overall Trust Score</div>
+              <div class="trust-number" id="trustNumber">—</div>
+              <div class="tiny" id="trustLabel">Awaiting scan</div>
+            </div>
+            <div style="flex:1">
+              <canvas id="trustChart" aria-label="Trust chart" role="img"></canvas>
+            </div>
+          </div>
+
+          <div style="margin-top:1rem" id="compareDetails"></div>
+        </div>
+
+        <div class="panel glass" style="padding:1rem">
+          <h3 style="margin-top:4px">Signals (weights)</h3>
+          <div id="signalList" style="margin-top:0.8rem"></div>
+
+          <div style="margin-top:1rem">
+            <h4 class="tiny">Quick Actions</h4>
+            <button type="button" class="btn" style="margin-top:0.5rem" onclick="saveCurrent()">Save Comparison</button>
+            <button type="button" class="btn ghost" style="margin-top:0.5rem" onclick="exportJSON()">Export JSON</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:1rem" class="card glass" id="recentWrapper">
+        <h4>Recent Comparisons</h4>
+        <div id="recentComparisons" style="margin-top:0.75rem"></div>
+      </div>
+    </section>
+
+    <!-- Evidence -->
+    
+  </main>
+
+  <!-- Modal (used by script.js to show progress / messages) -->
+  <div id="modal" class="modal hide" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content card glass" role="document" style="max-width:640px;margin:3rem auto;padding:1.25rem;position:relative">
+      <button type="button" class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+      <div id="lottie-modal" style="width:120px;height:120px;margin:0 auto 0.5rem" aria-hidden="true"></div>
+      <h3 id="modalTitle" style="text-align:center;margin-top:0">Working...</h3>
+      <p id="modalText" style="text-align:center;color:rgba(255,255,255,0.8)">Please wait</p>
+    </div>
+  </div>
+
+  <!-- Script (keep at end so DOM exists) -->
+  <script src="script.js"></script>
+</body>
+</html>

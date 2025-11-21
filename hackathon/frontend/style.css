@@ -1,0 +1,291 @@
+/*
+ * --------------------------------
+ * Combined style.css (your requested theme + dashboard utilities)
+ * --------------------------------
+ */
+
+:root {
+    /* Color Palette */
+    --color-dark: #121212; /* Primary Background */
+    --color-darker: #0a0a0a; /* Deepest Background */
+    --color-light: #f4f4f4; /* Primary Text */
+    --color-accent: #00e0ff; /* Primary Accent (Cyan/Electric Blue) */
+    --color-accent-dark: #00b3cc;
+    --color-success: #00cc88;
+    --color-danger: #ff4747;
+    --color-glass-bg: rgba(255, 255, 255, 0.05); /* Glass base */
+    --color-glass-border: rgba(255, 255, 255, 0.15); /* Glass border */
+
+    /* Typography */
+    --font-primary: 'Poppins', sans-serif;
+    --font-secondary: 'Roboto', sans-serif;
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 3rem;
+
+    /* Shadow */
+    --shadow-deep: 0 10px 30px rgba(0, 0, 0, 0.5);
+    --shadow-accent: 0 0 15px var(--color-accent);
+}
+
+/* Reset + base */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: var(--font-primary);
+    background-color: var(--color-dark);
+    color: var(--color-light);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-size: 16px;
+}
+
+/* Glassmorphism Effect Mixin */
+.glass {
+    background: var(--color-glass-bg);
+    border: 1px solid var(--color-glass-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 12px;
+    box-shadow: var(--shadow-deep);
+}
+
+/* Accent */
+.accent { color: var(--color-accent); }
+.hide { display: none !important; }
+
+/* Background & Layout */
+#bgCanvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+    opacity: 0.8;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing-lg) var(--spacing-md);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+/* Header & Navigation */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: 0 0 12px 12px;
+    transition: all 0.3s ease;
+    background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+    border: 1px solid rgba(255,255,255,0.02);
+}
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+.header nav { display: flex; align-items:center; gap: 1rem; }
+.header nav a {
+    color: var(--color-light);
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: var(--spacing-md);
+    padding: 0.5rem 0;
+    position: relative;
+    transition: color 0.3s ease, transform 0.12s ease;
+}
+.header nav a:hover { color: var(--color-accent); transform: translateY(-2px); }
+
+/* Nav underline animation */
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: var(--color-accent);
+    transition: width 0.25s ease;
+}
+nav a:hover::after { width: 100%; }
+
+/* Hero Section */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: calc(var(--spacing-lg) * 2) var(--spacing-md);
+}
+.hero-left { max-width: 50%; }
+.hero-right { max-width: 40%; }
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: var(--spacing-sm);
+    text-shadow: 0 0 5px rgba(0,0,0,0.5);
+}
+.hero p {
+    font-size: 1.25rem;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: var(--spacing-lg);
+}
+.hero-buttons { display: flex; gap: var(--spacing-md); }
+
+/* Lottie + pulse */
+.lottie { width: 100%; height: auto; min-width: 300px; animation: pulse 5s infinite alternate; }
+@keyframes pulse { from { transform: scale(1); opacity: 0.9; } to { transform: scale(1.02); opacity: 1; } }
+.lottie-small { width: 80px; height: 80px; margin: 0 auto var(--spacing-sm); }
+
+/* Card + form elements */
+.card {
+    padding: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-deep), var(--shadow-accent);
+}
+.card h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    border-bottom: 2px solid var(--color-accent-dark);
+    padding-bottom: var(--spacing-xs);
+    margin-bottom: var(--spacing-sm);
+}
+
+/* Inputs & buttons */
+.input {
+    padding: var(--spacing-sm);
+    border: 2px solid var(--color-accent);
+    border-radius: 8px;
+    background-color: var(--color-darker);
+    color: var(--color-light);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    outline: none;
+}
+.input::placeholder { color: rgba(255,255,255,0.5); }
+.input:focus { border-color: var(--color-accent); box-shadow: 0 0 10px var(--color-accent); }
+
+.btn {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: none;
+    border-radius: 8px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.22s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    background-color: var(--color-accent);
+    color: var(--color-dark);
+    box-shadow: 0 4px 15px rgba(0, 224, 255, 0.18);
+}
+.btn:hover { background-color: var(--color-accent-dark); box-shadow: 0 8px 30px rgba(0,224,255,0.2); transform: translateY(-2px); }
+
+.btn.ghost {
+    background-color: transparent;
+    border: 2px solid var(--color-accent);
+    color: var(--color-accent);
+    box-shadow: none;
+}
+.btn.ghost:hover { background-color: var(--color-accent); color: var(--color-dark); box-shadow: 0 6px 24px rgba(0,224,255,0.18); }
+
+/* Drop zone */
+.drop-zone {
+    border: 3px dashed var(--color-accent-dark);
+    border-radius: 12px;
+    padding: var(--spacing-lg);
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.12s ease;
+    position: relative;
+    overflow: hidden;
+}
+.drop-zone:hover { background-color: rgba(0,224,255,0.06); border-color: var(--color-accent); transform: translateY(-4px); }
+.drop-zone p { font-size: 1.1rem; font-weight: 500; color: rgba(255,255,255,0.85); }
+#apkInput { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+
+/* Results display */
+.result {
+    margin-top: var(--spacing-sm);
+    padding: var(--spacing-md);
+    border-radius: 8px;
+    background-color: var(--color-darker);
+    border-left: 5px solid var(--color-success);
+    transition: all 0.5s ease;
+    font-family: var(--font-secondary);
+}
+.result.fake { border-left-color: var(--color-danger); }
+.result h3 { margin-bottom: var(--spacing-xs); font-size: 1.2rem; color: var(--color-accent); }
+.result p { font-size: 0.95rem; color: rgba(255,255,255,0.75); }
+
+/* Modal styling (matching your block) */
+.modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    z-index: 1000;
+    display: flex; justify-content: center; align-items: center;
+    opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.modal.show { opacity: 1; visibility: visible; }
+.modal-box { padding: var(--spacing-lg); text-align: center; max-width: 400px; width: 90%; transform: scale(0.95); transition: transform 0.25s ease; }
+.modal.show .modal-box { transform: scale(1); }
+#modalTitle { font-size: 2rem; color: var(--color-accent); margin-bottom: var(--spacing-xs); }
+#modalText { margin-bottom: var(--spacing-md); color: rgba(255,255,255,0.8); }
+
+/* Dashboard utilities (kept from earlier) */
+.panel { display: block; border-radius: 12px; border: 1px solid rgba(255,255,255,0.03); background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.04)); padding: 0.8rem; }
+.metric { display:flex; justify-content:space-between; padding:0.6rem; border-radius:8px; margin-bottom:0.6rem; background: rgba(0,0,0,0.12); }
+.tiny { font-size:0.85rem; color: rgba(255,255,255,0.65); }
+.trust-number { font-size:2.6rem; font-weight:800; }
+.trust-display { display:flex; align-items:center; gap:1rem; }
+.panel.big { flex: 1.6; }
+#trustChart { width:100%; height:260px; }
+
+/* small helpers */
+.badge { padding: 0.25rem 0.5rem; border-radius: 999px; font-weight:700; font-size:0.78rem; }
+.badge.success { background: linear-gradient(90deg,var(--color-success), #059669); color: white; }
+.badge.danger { background: linear-gradient(90deg,var(--color-danger), #f97316); color: white; }
+
+/* focus accessibility */
+:focus { outline: 3px solid rgba(0,224,255,0.14); outline-offset: 3px; }
+
+/* responsive tweaks */
+@media (max-width: 980px) {
+    .container { padding: 1rem; }
+    .hero { grid-template-columns: 1fr; gap: 1rem; padding: 2rem 1rem; }
+    .hero-right { order: 2; }
+    #scan, #upload { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+    .header { margin: 0.5rem; padding: 0.6rem 1rem; }
+    .lottie { height: 220px; }
+    .hero h1 { font-size: 1.5rem; }
+}
+
+/* small animation for result reveal */
+.result.show { animation: popIn .28s cubic-bezier(.2,.9,.25,1) forwards; }
+@keyframes popIn { from { opacity: 0; transform: translateY(6px) scale(.995); } to { opacity: 1; transform: none; } }
